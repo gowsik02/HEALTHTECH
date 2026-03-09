@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthConnect | Decentralized Patient Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader-3d">
+            <div class="cube">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+            <p>Initializing HealthConnect...</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="logo-3d">
+                    <div class="logo-inner">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                </div>
+                <h1 class="gradient-text">HealthConnect</h1>
+                <p class="tagline">Decentralized Patient Portal</p>
+                <div class="features-list">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure & Encrypted</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Real-time Updates</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-globe"></i>
+                        <span>Multi-hospital Access</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-right">
+                <div class="login-card">
+                    <h2>Welcome Back</h2>
+                    <p class="login-subtitle">Sign in to access your health portal</p>
+                    
+                    <div class="role-selector">
+                        <div class="role-btn active" data-role="patient">
+                            <i class="fas fa-user-injured"></i>
+                            <span>Patient</span>
+                        </div>
+                        <div class="role-btn" data-role="doctor">
+                            <i class="fas fa-user-md"></i>
+                            <span>Doctor</span>
+                        </div>
+                        <div class="role-btn" data-role="admin">
+                            <i class="fas fa-hospital-user"></i>
+                            <span>Hospital Admin</span>
+                        </div>
+                    </div>
+                    
+                    <div class="login-form">
+                        <div class="input-group">
+                            <i class="fas fa-mobile-alt"></i>
+                            <input type="tel" id="mobileNumber" placeholder="+91XXXXXXXXXX" required>
+                            <div class="country-code">+91</div>
+                        </div>
+                        
+                        <button type="button" id="sendOtpBtn" class="btn-primary">
+                            <span>Send OTP</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        
+                        <div class="otp-container hidden">
+                            <div class="input-group">
+                                <i class="fas fa-key"></i>
+                                <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6">
+                            </div>
+                            
+                            <div class="otp-timer">
+                                <span id="otpTimer">02:00</span>
+                                <button type="button" id="resendOtpBtn" class="btn-text">Resend OTP</button>
+                            </div>
+                            
+                            <button type="button" id="loginBtn" class="btn-primary">
+                                <span>Verify & Login</span>
+                                <i class="fas fa-sign-in-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-login">
+                        <p>Demo Login (Click a role above)</p>
+                        <div class="demo-buttons">
+                            <button class="demo-btn patient-demo">Patient Demo</button>
+                            <button class="demo-btn doctor-demo">Doctor Demo</button>
+                            <button class="demo-btn admin-demo">Admin Demo</button>
+                        </div>
+                    </div>
+                    
+                    <div class="language-selector">
+                        <select id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="ta">தமிழ்</option>
+                            <option value="hi">हिन्दी</option>
+                        </select>
+                    </div>
+                    
+                    <div class="login-footer">
+                        <p class="security-note">
+                            <i class="fas fa-lock"></i> Your data is encrypted end-to-end
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating 3D Elements -->
+        <div class="floating-elements">
+            <div class="floating-element el1"><i class="fas fa-stethoscope"></i></div>
+            <div class="floating-element el2"><i class="fas fa-prescription"></i></div>
+            <div class="floating-element el3"><i class="fas fa-heart"></i></div>
+            <div class="floating-element el4"><i class="fas fa-brain"></i></div>
+        </div>
+    </div>
+
+    <!-- Patient Dashboard -->
+    <div id="patientDashboard" class="screen">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>HealthConnect</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="appointments">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Appointments</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="records">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Health Records</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="hospitals">
+                        <i class="fas fa-hospital"></i>
+                        <span>Hospitals</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Arun Kumar</span>
+                        <span class="user-role">Patient</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <button class="btn-notification">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </button>
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="dashboard-page active">
+                <div class="page-header">
+                    <h1>Patient Dashboard</h1>
+                    <p>Welcome back, Arun! Here's your health overview</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card card-3d">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Upcoming Appointments</h3>
+                            <div class="stat-number">2</div>
+                            <p>Next: Today, 11:00 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card card-3d">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-medical-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Medical Records</h3>
+                            <div class="stat-number">15</div>
+                            <p>Last updated: 2 days ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card card-3d">
+                        <div class="stat-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Health Score</h3>
+                            <div class="stat-number">87%</div>
+                            <p>Good condition</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card card-3d">
+                        <div class="stat-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active Prescriptions</h3>
+                            <div class="stat-number">3</div>
+                            <p>1 renewal needed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="quick-actions card-3d">
+                        <h3>Quick Actions</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Book Appointment</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-upload"></i>
+                                <span>Upload Records</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-search"></i>
+                                <span>Find Doctors</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-comment-medical"></i>
+                                <span>Chat with AI</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="upcoming-appointments card-3d">
+                        <h3>Upcoming Appointments</h3>
+                        <div class="appointments-list">
+                            <div class="appointment-item">
+                                <div class="appointment-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="appointment-details">
+                                    <h4>Dr. Priya Sharma</h4>
+                                    <p>Cardiologist • City Care Hospital</p>
+                                    <div class="appointment-meta">
+                                        <span><i class="far fa-calendar"></i> Today, 11:00 AM</span>
+                                        <span class="status confirmed">Confirmed</span>
+                                    </div>
+                                </div>
+                                <button class="btn-view">View</button>
+                            </div>
+                            
+                            <div class="appointment-item">
+                                <div class="appointment-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="appointment-details">
+                                    <h4>Dr. Rajesh Kumar</h4>
+                                    <p>Orthopedist • Apollo Hospital</p>
+                                    <div class="appointment-meta">
+                                        <span><i class="far fa-calendar"></i> Tomorrow, 3:30 PM</span>
+                                        <span class="status pending">Pending</span>
+                                    </div>
+                                </div>
+                                <button class="btn-view">View</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="health-metrics card-3d">
+                        <h3>Health Metrics</h3>
+                        <canvas id="healthChart"></canvas>
+                    </div>
+                    
+                    <div class="recent-records card-3d">
+                        <h3>Recent Health Records</h3>
+                        <div class="records-list">
+                            <div class="record-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <div>
+                                    <h4>Blood Test Report</h4>
+                                    <p>15 Oct 2023 • Dr. Sharma</p>
+                                </div>
+                                <div class="record-actions">
+                                    <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="icon-btn"><i class="fas fa-download"></i></button>
+                                </div>
+                            </div>
+                            <div class="record-item">
+                                <i class="fas fa-file-image"></i>
+                                <div>
+                                    <h4>X-Ray Scan</h4>
+                                    <p>10 Oct 2023 • Apollo Hospital</p>
+                                </div>
+                                <div class="record-actions">
+                                    <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="icon-btn"><i class="fas fa-download"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div id="appointmentsPage" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Appointments</h1>
+                    <p>Manage your medical appointments</p>
+                    <button class="btn-primary" id="bookAppointmentBtn">
+                        <i class="fas fa-plus"></i> Book New Appointment
+                    </button>
+                </div>
+                
+                <div class="appointments-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+                        <button class="tab-btn" data-tab="past">Past</button>
+                        <button class="tab-btn" data-tab="cancelled">Cancelled</button>
+                    </div>
+                    
+                    <div class="appointments-grid">
+                        <!-- Sample appointments will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Records Page -->
+            <div id="recordsPage" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Health Records</h1>
+                    <p>Your complete medical history</p>
+                    <button class="btn-primary" id="uploadRecordBtn">
+                        <i class="fas fa-upload"></i> Upload New Record
+                    </button>
+                </div>
+                
+                <div class="records-container">
+                    <div class="record-categories">
+                        <div class="category-card">
+                            <i class="fas fa-prescription"></i>
+                            <h3>Prescriptions</h3>
+                            <span class="count">8</span>
+                        </div>
+                        <div class="category-card">
+                            <i class="fas fa-vial"></i>
+                            <h3>Lab Reports</h3>
+                            <span class="count">12</span>
+                        </div>
+                        <div class="category-card">
+                            <i class="fas fa-x-ray"></i>
+                            <h3>Scan Reports</h3>
+                            <span class="count">5</span>
+                        </div>
+                        <div class="category-card">
+                            <i class="fas fa-file-medical-alt"></i>
+                            <h3>Medical History</h3>
+                            <span class="count">3</span>
+                        </div>
+                    </div>
+                    
+                    <div class="records-list-container">
+                        <h3>All Records</h3>
+                        <div class="records-list">
+                            <!-- Sample records will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hospitals Page -->
+            <div id="hospitalsPage" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Hospitals & Doctors</h1>
+                    <p>Find hospitals and specialists near you</p>
+                </div>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search hospitals or doctors...">
+                    <select>
+                        <option>All Specializations</option>
+                        <option>Cardiology</option>
+                        <option>Orthopedics</option>
+                        <option>Neurology</option>
+                    </select>
+                    <button class="btn-primary">Search</button>
+                </div>
+                
+                <div class="hospitals-grid">
+                    <!-- Sample hospitals will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Chatbot -->
+        <div class="ai-chatbot">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="chatbot-info">
+                    <h4>Health AI Assistant</h4>
+                    <p>Online • Ready to help</p>
+                </div>
+                <button class="chatbot-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages">
+                <div class="message ai">
+                    <p>Hello! I'm your Health AI Assistant. How can I help you today?</p>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="Type your health query...">
+                <button><i class="fas fa-paper-plane"></i></button>
+                <button class="voice-btn"><i class="fas fa-microphone"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Booking Appointment -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book New Appointment</h2>
+                <button class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-hospital"></i> Select Hospital</label>
+                        <select id="hospitalSelect">
+                            <option>City Care Hospital</option>
+                            <option>Apollo Hospital</option>
+                            <option>Fortis Hospital</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-user-md"></i> Select Doctor</label>
+                        <select id="doctorSelect">
+                            <option>Dr. Priya Sharma - Cardiologist</option>
+                            <option>Dr. Rajesh Kumar - Orthopedist</option>
+                            <option>Dr. Meena Patel - Neurologist</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-day"></i> Select Date</label>
+                        <input type="date" id="appointmentDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Select Time Slot</label>
+                        <div class="time-slots">
+                            <button type="button" class="time-slot">09:00 AM</button>
+                            <button type="button" class="time-slot">10:00 AM</button>
+                            <button type="button" class="time-slot">11:00 AM</button>
+                            <button type="button" class="time-slot">02:00 PM</button>
+                            <button type="button" class="time-slot">03:00 PM</button>
+                            <button type="button" class="time-slot">04:00 PM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-comment-medical"></i> Reason for Visit</label>
+                        <textarea id="visitReason" placeholder="Describe your symptoms or reason for appointment..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
